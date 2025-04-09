@@ -4,3 +4,69 @@
 font-family: "Inter", sans-serif;
 font-family: "Lexend", sans-serif;
 */
+
+.body {
+    background-color: yellow;
+    width: 100vw;
+}
+
+.navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #ECF1F4;
+    height: 80px;
+    padding-inline: 30px;
+    position: sticky;
+    top: 0;
+    overflow:hidden;
+}
+
+.left-navigation {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    font-size: 0.90rem;
+    color: #8C8C8C;
+}
+
+.right-navigation {
+    display: flex;
+    gap: 15px;
+    font-family: "Inter", sans-serif;
+}
+
+.banking-button, .budget-button {
+    border: none;
+    padding: 0.5rem 1.5rem;
+    border-radius: 1.25rem;
+    background-color: #FFFFFF;
+    color: #2C77BE;
+    font-size: 1rem;
+
+}
+
+.banking-button:hover, .budget-button:hover {
+    transform: scale(1.05);
+    transition: 0.2s;
+    background-color: #2C77BE;
+    color: #FFFFFF;
+}
+
+.logout-button {
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 1.25rem;
+    background-color: #FFFFFF;
+    color: #DC3545;
+    font-size: 1.5rem;
+
+}
+
+.logout-button:hover {
+    transform: scale(1.05);
+    transition: 0.2s;
+    background-color: #DC3545;
+    color: #FFFFFF;
+}

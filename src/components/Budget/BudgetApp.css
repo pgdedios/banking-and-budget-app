@@ -4,3 +4,66 @@
 font-family: "Inter", sans-serif;
 font-family: "Lexend", sans-serif;
 */
+
+
+.BudgetApp {
+    display: grid;
+    grid-template-columns: repeat(24 1fr);
+    grid-template-rows: repeat(12 1fr);
+    height: calc(100vh - 80px);
+    gap: 20px;
+    background-color: #ECF1F4;
+    padding: 30px;
+    font-family: "Inter", sans-serif;
+}
+
+.user-select {
+    display: grid;
+    background-color: #FFFFFF;
+    padding: 1rem;
+    border-radius: 1rem;
+    grid-area: 1 / 1 / 1 / 9;
+}
+
+.user-select > select {
+    border: solid #8C8C8C 1px ;
+    border-radius: 1rem;
+    text-align: center;
+    font-family: "Inter", sans-serif;
+    font-size: 1rem;
+}
+
+.account-details {
+    background-color: #FFFFFF;
+    padding: 1rem;
+    border-radius: 1rem;
+    grid-area: 2 / 1 / 6 / 9;
+}
+
+.budget {
+    background-color: #FFFFFF;
+    padding: 1rem;
+    border-radius: 1rem;
+    grid-area: 6 / 1 / 7 / 9;
+}
+
+.add-expense {
+    background-color: #FFFFFF;
+    padding: 1rem;
+    border-radius: 1rem;
+    grid-area: 7 / 1 / 12 / 9;
+}
+
+.expense-table {
+    background-color: #FFFFFF;
+    padding: 1rem;
+    border-radius: 1rem;
+    grid-area: 1 / 9 / 6 / 24;
+}
+
+.graph {
+    background-color: #FFFFFF;
+    padding: 1rem;
+    border-radius: 1rem;
+    grid-area: 6 / 9 / 12 / 24;
+}

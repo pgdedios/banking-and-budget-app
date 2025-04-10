@@ -16,7 +16,7 @@ font-family: "Lexend", sans-serif;
     align-items: center;
     background-color: #ECF1F4;
     height: 80px;
-    padding-inline: 30px;
+    padding-inline: 50px;
     position: sticky;
     top: 0;
     overflow:hidden;
@@ -40,10 +40,11 @@ font-family: "Lexend", sans-serif;
 .banking-button, .budget-button {
     border: none;
     padding: 0.5rem 1.5rem;
-    border-radius: 1.25rem;
+    border-radius: 1rem;
     background-color: #FFFFFF;
     color: #2C77BE;
-    font-size: 1rem;
+    font-size: 1.05rem;
+    font-weight: bold;
 
 }
 

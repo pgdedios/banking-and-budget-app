@@ -4,10 +4,11 @@ import BudgetApp from './components/Budget/BudgetApp';
 import Header from './components/Header/Header';
 import LogIn from './components/LogIn/LogIn';
 
+
 function App() {
   return (
     <div className="App">
-      <LogIn />
+      {/* <LogIn /> */}
       <Header />
       <BankApp />
       <BudgetApp />

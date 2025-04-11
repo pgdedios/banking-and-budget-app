@@ -1,10 +1,18 @@
-
-
+import "./BankApp.css";
+import BankUserTable from "../../parts/bank-user-table/BankUserTable";
 
 function BankApp() {
   return (
-    <div>Banking App</div>
-  )
+    // container of the whole bank app
+    <div className="bank-app-container">
+
+
+      
+
+    </div>
+
+
+  );
 }
 
-export default BankApp
+export default BankApp;

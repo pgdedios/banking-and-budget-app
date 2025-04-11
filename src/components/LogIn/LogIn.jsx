@@ -11,6 +11,7 @@ function LogIn() {
       <p className="welcome">Welcome!</p>
       <p className="welcome-p">Hello! Please enter your details.</p>
 
+
       <div className="input-div">
         <p className="username">Username</p>
         <input
@@ -19,6 +20,7 @@ function LogIn() {
           placeholder="Enter your Username"
         />
       </div>
+
 
       <div className="input-div">
         <p className="username">Password</p>

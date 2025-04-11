@@ -1,0 +1,47 @@
+[
+    {
+      "id": 1,
+      "name": "Jon Snow",
+      "balance": 35
+    },
+    {
+      "id": 2,
+      "name": "Cersei Lannister",
+      "balance": 42
+    },
+    {
+      "id": 3,
+      "name": "Jaime Lannister",
+      "balance": 45
+    },
+    {
+      "id": 4,
+      "name": "Arya Stark",
+      "balance": 16
+    },
+    {
+      "id": 5,
+      "name": "Daenerys Targaryen",
+      "balance": null
+    },
+    {
+      "id": 6,
+      "name": "Melisandre",
+      "balance": 150
+    },
+    {
+      "id": 7,
+      "name": "Ferrara Clifford",
+      "balance": 44
+    },
+    {
+      "id": 8,
+      "name": "Rossini Frances",
+      "balance": 36
+    },
+    {
+      "id": 9,
+      "name": "Harvey Roxie",
+      "balance": 65
+    }
+  ]

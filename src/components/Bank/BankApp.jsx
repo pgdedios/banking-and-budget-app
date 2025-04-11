@@ -7,11 +7,10 @@ function BankApp() {
     <div className="bank-app-container">
 
 
-      
+  
+
 
     </div>
-
-
   );
 }
 

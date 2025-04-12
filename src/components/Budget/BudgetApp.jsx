@@ -3,7 +3,6 @@ import { useState } from 'react';
 
 
 
-
 function BudgetApp() {
     return (
       <div className='BudgetApp'>

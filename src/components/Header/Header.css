@@ -6,8 +6,10 @@ font-family: "Lexend", sans-serif;
 */
 
 .body {
-    background-color: yellow;
-    width: 100vw;
+    /* background-color: yellow; */
+    /* width: 100vw; */
+    height: 100vh;
+    
 }
 
 .navigation {

@@ -12,7 +12,82 @@ font-family: "Lexend", sans-serif;
 }
 
 
+body{
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    height: 100vh;
 
-.first-container{
+    /* background-color: black; */
+    background-color: #ecf1f4;
+}
+
+.box{
+    background-color: #ffffff;
+    
+    border-radius: 15px;
 
 }
+
+.container{
+    display: grid;
+    grid-template-columns: 400px 150px 900px;
+    
+    grid-template-rows: 
+    330px 
+    50px 
+    200px; 
+    
+    gap: 1em;
+
+    grid-template-areas:
+    "box-1 box-1 box-1"
+    "box-2 box-4 box-4" 
+    "box-3 box-4 box-4"; 
+
+    margin-bottom: 1rem;
+
+
+}
+
+
+.user-title{
+    margin-bottom: 1rem;
+    margin-top: 0.5rem;
+
+}
+
+.box-1 {
+    grid-area: box-1;
+  
+    
+  }
+  
+  .box-2 {
+    grid-area: box-2;
+    /* height: 50px;  */
+   
+
+  }
+  
+  .box-3 {
+    grid-area: box-3;
+    /* height: 150px; */
+    display: flex;
+    flex-direction: column;
+    justify-content: center ;
+
+
+  }
+  
+  .box-4 {
+    grid-area: box-4;
+    /* height: 216px; */
+  
+  }
+
+  .balance-buttons{
+    display: flex;
+    justify-content: center;    
+    align-items: flex-end;
+  }

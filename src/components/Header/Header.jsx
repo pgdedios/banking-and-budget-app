@@ -25,7 +25,7 @@ function Header() {
           <button className="logout-button" onClick={() => {setShowLogout(true); setShowBudget(false); setShowBank(false)}}><FontAwesomeIcon icon={faArrowRightFromBracket} /></button>
         </div>
       </div>
-      { showBank &&
+      {/* { showBank &&
         <div>Bank App Test Show</div>
       }
       { showBudget &&
@@ -33,7 +33,7 @@ function Header() {
       }
       { showLogout &&
       <div>Log In Page Test Show</div>
-      }
+      } */}
     </div>
   )
 }

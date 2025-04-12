@@ -9,7 +9,9 @@ function Header() {
   const [showBank, setShowBank] = useState(true);
   const [showBudget, setShowBudget] = useState(false);
   const [showLogout, setShowLogout] = useState(false);
-  const [active, setActive] = useState(null);
+  const [color1, setColor1] = useState('button-blue2');
+  const [color2, setColor2] = useState('button-blue1');
+  const [color3, setColor3] = useState('button-red1');
 
 
   return (
@@ -20,9 +22,9 @@ function Header() {
           <p>Hi, John Doe, Welcome Back!</p>
         </div>
         <div className="right-navigation">
-          <button className="banking-button" onClick={() => {setShowBank(true); setShowBudget(false)}}>Banking App</button>
-          <button className="budget-button" onClick={() => {setShowBudget(true); setShowBank(false)}}>Budget App</button>
-          <button className="logout-button" onClick={() => {setShowLogout(true); setShowBudget(false); setShowBank(false)}}><FontAwesomeIcon icon={faArrowRightFromBracket} /></button>
+          <button className={color1} onClick={() => {setShowBank(true); setShowBudget(false); setShowLogout(false);setColor1('button-blue2'); setColor2('button-blue1'); setColor3('button-red1')}}>Banking App</button>
+          <button className={color2} onClick={() => {setShowBudget(true); setShowBank(false); setShowLogout(false);setColor1('button-blue1'); setColor2('button-blue2'); setColor3('button-red1')}}>Budget App</button>
+          <button className={color3} onClick={() => {setShowLogout(true); setShowBudget(false); setShowBank(false);setColor1('button-blue1'); setColor2('button-blue1'); setColor3('button-red2')}}><FontAwesomeIcon icon={faArrowRightFromBracket} /></button>
         </div>
       </div>
       {/* { showBank &&

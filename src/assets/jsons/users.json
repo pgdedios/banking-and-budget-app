@@ -27,7 +27,7 @@
       "id": 5,
       "name": "Daenerys Targaryen",
       "email": "daenerys.targaryen@example.com",
-      "balance": null
+      "balance": 30000
     },
     {
       "id": 6,

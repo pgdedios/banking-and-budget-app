@@ -3,6 +3,8 @@ import { useState } from 'react';
 import logo from '../../assets/images/blue-logo-azure-bank.svg'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faArrowRightFromBracket } from '@fortawesome/free-solid-svg-icons'
+import BankApp from '../Bank/BankApp';
+import BudgetApp from '../Budget/BudgetApp';
 
 
 function Header() {
@@ -27,15 +29,15 @@ function Header() {
           <button className={color3} onClick={() => {setShowLogout(true); setShowBudget(false); setShowBank(false);setColor1('button-blue1'); setColor2('button-blue1'); setColor3('button-red2')}}><FontAwesomeIcon icon={faArrowRightFromBracket} /></button>
         </div>
       </div>
-      {/* { showBank &&
-        <div>Bank App Test Show</div>
+      { showBank &&
+       <BankApp />
       }
       { showBudget &&
-      <div>Budget App Test Show</div>
+      <BudgetApp />
       }
       { showLogout &&
       <div>Log In Page Test Show</div>
-      } */}
+      }
     </div>
   )
 }

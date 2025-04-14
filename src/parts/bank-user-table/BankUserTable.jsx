@@ -1,81 +1,56 @@
-import './BankUserTable.css';
+
 import * as React from 'react';
-import { DataGrid, useGridApiContext } from '@mui/x-data-grid';
+import { DataGrid } from '@mui/x-data-grid';
 import { Button, Stack, TextField, Box } from '@mui/material';
-import EditIcon from '@mui/icons-material/Edit';
+
+
 import DeleteIcon from '@mui/icons-material/Delete';
 import Paper from '@mui/material/Paper';
-import usersData from '../../assets/jsons/users.json';
 import AddIcon from '@mui/icons-material/Add';
 import Dialog from '@mui/material/Dialog';
 import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
 import DialogTitle from '@mui/material/DialogTitle';
 
+import BankDropdownTable from '../../parts/bank-dropdown-table/BankDropdownTable';
+import usersData from '../../assets/jsons/users.json'; // Keep this import
+
+
+
+
+
+
+
+
+
+
+
+
 let nextId = usersData.length + 1;
 
-const columns = [
-  { field: 'id', headerName: 'ID', width: 100 },
-  { field: 'name', headerName: 'Name', width: 250 },
-  { field: 'email', headerName: 'Email', width: 250 },
-  {
-    field: 'balance',
-    headerName: 'Balance',
-    type: 'number',
-    width: 250,
-  },
-  {
-    field: 'actions',
-    headerName: 'Actions',
-    width: 250,
-    renderCell: (params) => (
-      <Stack direction="row" spacing={1}>
-        <Button
-          variant="outlined"
-          color="primary"
-          size="small"
-          startIcon={<EditIcon />}
-          onClick={() => handleEditButtonClick(params.row)}
-        >
-          Edit
-        </Button>
-        <Button
-          variant="outlined"
-          color="error"
-          size="small"
-          startIcon={<DeleteIcon />}
-          onClick={() => handleDeleteButtonClick(params.row)}
-        >
-          Delete
-        </Button>
-      </Stack>
-    ),
-  },
-];
 
-const initialPaginationModel = { page: 0, pageSize: 3 };
+const BankUserTable = () => {
 
-function BankUserTable() {
-  const [rows, setRows] = React.useState(usersData);
+  const [rows, setRows] = React.useState(usersData); // Use usersData as the initial state
   const [openAddDialog, setOpenAddDialog] = React.useState(false);
   const [newUserName, setNewUserName] = React.useState('');
   const [newUserEmail, setNewUserEmail] = React.useState('');
   const [newUserBalance, setNewUserBalance] = React.useState('');
-  const [paginationModel, setPaginationModel] = React.useState(initialPaginationModel);
+  const [paginationModel, setPaginationModel] = React.useState({ page: 0, pageSize: 3 });
+  
 
-  const handleEditButtonClick = (row) => {
-    console.log('Edit button clicked for row:', row);
-    // Implement your edit logic here
-  };
+
 
   const handleDeleteButtonClick = (row) => {
     console.log('Delete button clicked for row:', row);
     setRows(rows.filter((r) => r.id !== row.id));
   };
 
+
   const handleOpenAddDialog = () => {
     setOpenAddDialog(true);
   };
+
 
   const handleCloseAddDialog = () => {
     setOpenAddDialog(false);
@@ -89,7 +64,7 @@ function BankUserTable() {
       email: newUserEmail,
       balance: parseFloat(newUserBalance) || 0,
     };
-    setRows([...rows, newUser]);
+    setRows([...rows, newUser]); // Add new user to the rows state
     handleCloseAddDialog();
   };
 
@@ -99,9 +74,45 @@ function BankUserTable() {
     setNewUserBalance('');
   };
 
+
+
+
+
+
+  
+
+  const columns = [
+    { field: 'id', headerName: 'ID', width: 100 },
+    { field: 'name', headerName: 'Name', width: 250 },
+    { field: 'email', headerName: 'Email', width: 250 },
+    {
+      field: 'balance',
+      headerName: 'Balance',
+      type: 'number',
+      width: 250,
+    },
+
+    {
+      field: 'actions',
+      headerName: 'Actions',
+      width: 150,
+      renderCell: (params) => (
+        <Button
+          variant="outlined"
+          color="error"
+          size="small"
+          startIcon={<DeleteIcon />}
+          onClick={() => handleDeleteButtonClick(params.row)}
+        >
+          Delete
+        </Button>
+      ),
+    },
+  ];
+
   return (
     <div className="bank-usertable">
-      <Paper sx={{ width: '95%', margin: '0 auto', boxShadow: 0, border: 2, backgroundColor: '#ecf1f4'}}>
+      <Paper sx={{ width: '95%', margin: '0 auto', boxShadow: 0, border: 2, backgroundColor: '#ecf1f4' }}>
         <DataGrid
           rows={rows}
           columns={columns}
@@ -125,6 +136,9 @@ function BankUserTable() {
         </Button>
       </Box>
 
+      {/* Pass rows (users) to BankDropdownTable */}
+      <BankDropdownTable users={rows} onUserSelect={(user) => console.log(user)} />
+
       <Dialog open={openAddDialog} onClose={handleCloseAddDialog}>
         <DialogTitle>Add New User</DialogTitle>
         <DialogContent>
@@ -139,6 +153,7 @@ function BankUserTable() {
             value={newUserName}
             onChange={(e) => setNewUserName(e.target.value)}
           />
+
           <TextField
             margin="dense"
             id="email"
@@ -149,6 +164,8 @@ function BankUserTable() {
             value={newUserEmail}
             onChange={(e) => setNewUserEmail(e.target.value)}
           />
+
+
           <TextField
             margin="dense"
             id="balance"
@@ -159,6 +176,8 @@ function BankUserTable() {
             value={newUserBalance}
             onChange={(e) => setNewUserBalance(e.target.value)}
           />
+
+
         </DialogContent>
         <DialogActions>
           <Button onClick={handleCloseAddDialog}>Cancel</Button>
@@ -167,6 +186,6 @@ function BankUserTable() {
       </Dialog>
     </div>
   );
-}
+};
 
 export default BankUserTable;

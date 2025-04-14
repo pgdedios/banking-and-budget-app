@@ -1,16 +1,16 @@
 import React, { useState } from 'react';
-import usersData from '../../assets/jsons/users.json';
+
 import MenuItem from '@mui/material/MenuItem';
 import FormControl from '@mui/material/FormControl';
 import Select from '@mui/material/Select';
 
-export default function BankDropdown({ onUserSelect }) {
+export default function BankDropdownTable({ users = [], onUserSelect }) {  // Default users to an empty array if not passed
   const [selectedUserId, setSelectedUserId] = useState('');
 
   const handleChange = (event) => {
     const userId = event.target.value;
     setSelectedUserId(userId);
-    const selectedUser = usersData.find((user) => user.id === userId);
+    const selectedUser = users.find((user) => user.id === userId);
     if (selectedUser && onUserSelect) {
       onUserSelect(selectedUser);
     }
@@ -30,7 +30,7 @@ export default function BankDropdown({ onUserSelect }) {
           <MenuItem value="">
             <em>Select user for their balance</em>
           </MenuItem>
-          {usersData.map((user) => (
+          {users.map((user) => (
             <MenuItem key={user.id} value={user.id}>
               {user.name}
             </MenuItem>

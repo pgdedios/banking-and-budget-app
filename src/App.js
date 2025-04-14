@@ -9,8 +9,8 @@ function App() {
   return (
     <div className="App">
       {/* <LogIn /> */}
-      {/* <Header /> */}
-      <BankApp />
+      <Header />
+      {/* <BankApp /> */}
       {/* <BudgetApp /> */}
     </div>
   );

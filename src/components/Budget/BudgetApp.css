@@ -4,17 +4,25 @@
 font-family: "Inter", sans-serif;
 font-family: "Lexend", sans-serif;
 */
+h2 {
+    font-family: "Inter", sans-serif;
+    font-size: 1.10rem;;
+    color: #191919;
+    margin: 0 0 1rem 0;
+    padding: 0;
+}
+
 
 
 .BudgetApp {
     display: grid;
-    grid-template-columns: repeat(24 1fr);
-    grid-template-rows: repeat(12 1fr);
+    grid-template-columns: repeat(24 4vw);
+    grid-template-rows: repeat(12 8vh);
     height: calc(100vh - 80px);
     gap: 20px;
     background-color: #ECF1F4;
     padding: 30px;
-    font-family: "Inter", sans-serif;
+    font-family: "Inter", sans-serif !important;
 }
 
 .user-select {
@@ -22,7 +30,9 @@ font-family: "Lexend", sans-serif;
     background-color: #FFFFFF;
     padding: 1rem;
     border-radius: 1rem;
-    grid-area: 1 / 1 / 1 / 9;
+    grid-area: 1 / 1 / 1 / 8;
+    justify-content: center;
+    align-content: center;
 }
 
 .user-select > select {
@@ -37,33 +47,41 @@ font-family: "Lexend", sans-serif;
     background-color: #FFFFFF;
     padding: 1rem;
     border-radius: 1rem;
-    grid-area: 2 / 1 / 6 / 9;
+    grid-area: 1 / 8 / 5 / 16;
 }
 
 .budget {
     background-color: #FFFFFF;
     padding: 1rem;
     border-radius: 1rem;
-    grid-area: 6 / 1 / 7 / 9;
+    grid-area: 2 / 1 / 5 / 8;
+}
+
+.budget-value {
+    font-family: "Inter", sans-serif;
+    font-size: 3rem;;
+    color: #2C77BE;
+    margin: 1rem 0;
+    padding: 0;
 }
 
 .add-expense {
     background-color: #FFFFFF;
     padding: 1rem;
     border-radius: 1rem;
-    grid-area: 7 / 1 / 12 / 9;
+    grid-area: 1 / 16 / 5 / 24;
 }
 
 .expense-table {
     background-color: #FFFFFF;
     padding: 1rem;
     border-radius: 1rem;
-    grid-area: 1 / 9 / 6 / 24;
+    grid-area: 5 / 8 / 12 / 24;
 }
 
 .graph {
     background-color: #FFFFFF;
     padding: 1rem;
     border-radius: 1rem;
-    grid-area: 6 / 9 / 12 / 24;
+    grid-area: 5 / 1 / 12 / 8;
 }

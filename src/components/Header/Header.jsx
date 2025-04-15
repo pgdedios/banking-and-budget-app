@@ -5,8 +5,7 @@ import { useState } from 'react';
 import logo from '../../assets/images/blue-logo-azure-bank.svg'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faArrowRightFromBracket } from '@fortawesome/free-solid-svg-icons'
-import BankApp from '../Bank/BankApp';
-import BudgetApp from '../Budget/BudgetApp';
+
 
 
 function Header() {

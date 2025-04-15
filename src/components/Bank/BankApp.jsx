@@ -13,7 +13,7 @@ import React, { useState } from 'react';
 // IMPORT FROM MATERIAL UI
 
 import { DataGrid } from '@mui/x-data-grid';
-import { Button, Stack, TextField, Box } from '@mui/material';
+import { Button, FormControl,   MenuItem, InputLabel, TextField, Select, Box } from '@mui/material';
 
 import DeleteIcon from '@mui/icons-material/Delete';
 import Paper from '@mui/material/Paper';
@@ -134,19 +134,20 @@ function BankApp() {
 
      const columns = [
         { field: 'id', headerName: 'ID', width: 100 },
-        { field: 'name', headerName: 'Name', width: 250 },
-        { field: 'email', headerName: 'Email', width: 250 },
+        { field: 'name', headerName: 'Name', width: 266 },
+        { field: 'email', headerName: 'Email', width: 266 },
         {
           field: 'balance',
           headerName: 'Balance',
           type: 'number',
-          width: 250,
+          width: 266,
+          
         },
     
         {
           field: 'actions',
           headerName: 'Actions',
-          width: 150,
+          width: 250,
           renderCell: (params) => (
             <Button
               variant="outlined"
@@ -205,6 +206,7 @@ const handleConfirmWithdraw = () => {
   setSelectedUser({ ...selectedUser, balance: selectedUser.balance - amount });
 
   setSelectedUserBalance(selectedUserBalance - amount);
+  setWithdrawAmount('');
 
 
   setWithdrawDialogOpen(false);
@@ -213,42 +215,132 @@ const handleConfirmWithdraw = () => {
 
 // DEPOSIT
 
-// const [depositAmount, setDepositAmount] = useState('');
-// const [depositDialogOpen, setDepositDialogOpen] = useState(false);
+const [depositAmount, setDepositAmount] = useState('');
+const [depositDialogOpen, setDepositDialogOpen] = useState(false);
 
 
-// const handleConfirmDeposit = () => {
-//   const amount = parseFloat(depositAmount);
 
-//   if (!selectedUser) {
-//     alert('No user selected.');
-//     return;
-//   }
+const openDepositDialog = () => {
+  if (!selectedUserBalance) {
+    alert('Please select a user first.');
+    return;
+  }
+  setDepositAmount('');
+  setDepositDialogOpen(true);
+};
 
-//   if (isNaN(amount) || amount <= 0) {
-//     alert('Enter a valid amount.');
-//     return;
-//   }
 
-//   // Update the user's balance in rows
-//   const updatedRows = rows.map((user) =>
-//     user.id === selectedUser.id
-//       ? { ...user, balance: user.balance + amount }
-//       : user
-//   );
 
-//   setRows(updatedRows);
+const handleConfirmDeposit = () => {
+  const amount = parseFloat(depositAmount);
 
-//   // Log the transaction
-//   addTransaction('Deposit', amount, '-', selectedUser.name);
+  // if (!selectedUser) {
+  //   alert('No user selected.');
+  //   return;
+  // }
 
-//   // Update selected user state
-//   const updatedUser = { ...selectedUser, balance: selectedUser.balance + amount };
-//   setSelectedUser(updatedUser);
+  if (isNaN(amount) || amount <= 0) {
+    alert('Enter a valid amount.');
+    return;
+  }
 
-//   setDepositAmount('');
-//   setDepositDialogOpen(false);
-// };
+ 
+
+  const updatedRows = rows.map((user) =>
+    user.balance === selectedUserBalance ? { ...user, balance: user.balance + amount } : user
+  );
+
+
+  setRows(updatedRows);
+
+  // Log the transaction
+  addTransaction('Deposit', amount, '-', selectedUser.name);
+
+  // Update selected user state
+  setSelectedUser({ ...selectedUser, balance: selectedUser.balance + amount });
+
+
+  setSelectedUserBalance(selectedUserBalance + amount);
+  setDepositAmount('');
+
+
+  setDepositDialogOpen(false);
+};
+
+
+
+// SEND
+
+const [sendDialogOpen, setSendDialogOpen] = useState(false);
+const [sendAmount, setSendAmount] = useState('');
+const [recipientUser, setRecipientUser] = useState(null);
+
+const openSendDialog = () => {
+  if (!selectedUserBalance) {
+    alert('Please select a user first.');
+    return;
+  }
+  setSendAmount('');
+  setSendDialogOpen(true);
+};
+
+
+
+const handleSend = () => {
+  const amount = parseFloat(sendAmount);
+
+  if (isNaN(amount) || amount <= 0) {
+    alert('Enter a valid amount.');
+    return;
+  }
+
+  if (!selectedUser || !recipientUser) {
+    alert('Select both sender and recipient.');
+    return;
+  }
+
+  if (selectedUser.id === recipientUser.id) {
+    alert("Sender and recipient can't be the same.");
+    return;
+  }
+
+  if (amount > selectedUser.balance) {
+    alert('Insufficient balance.');
+    return;
+  }
+
+  const updatedRows = rows.map((user) => {
+    if (user.id === selectedUser.id) {
+      return { ...user, balance: user.balance - amount };
+    } else if (user.id === recipientUser.id) {
+      return { ...user, balance: user.balance + amount };
+    } else {
+      return user;
+    }
+  });
+
+  setRows(updatedRows);
+
+  setSelectedUser((prev) => ({
+    ...prev,
+    balance: prev.balance - amount,
+  }));
+
+
+  setSelectedUserBalance((prevBalance) => prevBalance - amount);
+
+
+  addTransaction('Send', amount, selectedUser.name, recipientUser.name);
+
+  // Reset
+  setSendAmount('');
+  setRecipientUser(null);
+  setSendDialogOpen(false);
+};
+
+
+
+
 
 
 
@@ -312,7 +404,7 @@ const handleConfirmWithdraw = () => {
         />
       </Paper>
 
-      <Box sx={{ mt: 0.7, display: 'flex', justifyContent: 'center' }}>
+      <Box sx={{ mt: 1, mb: 1, display: 'flex', justifyContent: 'center' }}>
         <Button
           variant="contained"
           color="primary"
@@ -479,16 +571,16 @@ const handleConfirmWithdraw = () => {
 
 
         <div className="box box-3">
-          <p>Your Total Balance</p>
-          <h4>
+          <p className='balance-p'>Your Total Balance</p>
+          <h4 className='balance-h4'>
             {selectedUserBalance !== null
-              ? `₱${selectedUserBalance.toLocaleString(undefined, {
+              ? `₱ ${selectedUserBalance.toLocaleString(undefined, {
                   minimumFractionDigits: 2,
                   maximumFractionDigits: 2,
                 })}`
-              : 'Select a user to see their balance'}
+              : 'select a user'}
           </h4>
-          <p> {formattedDate} • {formattedTime}</p>
+          <p className='balance-time-and-date'> {formattedDate} • {formattedTime}</p>
           <div className="balance-buttons">
             <div className="withdraw-button">
               <button onClick={openWithdrawDialog}>
@@ -497,18 +589,21 @@ const handleConfirmWithdraw = () => {
               </button>
             </div>
             <div className="deposit-button">
-              <button >
+            <button onClick={openDepositDialog}>
                 <img src={Deposit} alt="deposit" />
                 <p>Deposit</p>
               </button>
             </div>
             <div className="send-button">
-              <button>
+              <button onClick={openSendDialog}>
                 <img src={Send} alt="send" />
                 <p>Send</p>
               </button>
             </div>
           </div>
+
+      
+
 
 
 {/* DIALOG BOXES FOR BUTTONS */}
@@ -539,7 +634,7 @@ const handleConfirmWithdraw = () => {
 
 {/* DEPOSIT DIALOG */}
 
-{/* <Dialog open={depositDialogOpen} onClose={() => setDepositDialogOpen(false)}>
+<Dialog open={depositDialogOpen} onClose={() => setDepositDialogOpen(false)}>
   <DialogTitle>Deposit</DialogTitle>
   <DialogContent>
     <TextField
@@ -557,9 +652,49 @@ const handleConfirmWithdraw = () => {
     <Button onClick={() => setDepositDialogOpen(false)}>Cancel</Button>
     <Button onClick={handleConfirmDeposit} color="primary">Confirm</Button>
   </DialogActions>
-</Dialog> */}
+</Dialog>
 
 
+{/* SEND DIALOG */}
+
+<Dialog open={sendDialogOpen} onClose={() => setSendDialogOpen(false)}>
+  <DialogTitle>Send Money</DialogTitle>
+  <DialogContent sx={{ minWidth: 400 }}>
+    <FormControl fullWidth sx={{ my: 2 }}>
+      <InputLabel>Select Recipient</InputLabel>
+      <Select
+        value={recipientUser?.id || ''}
+        label="Select Recipient"
+        onChange={(e) => {
+          const id = parseInt(e.target.value);
+          const user = rows.find((u) => u.id === id);
+          setRecipientUser(user);
+        }}
+      >
+        {rows
+          .filter((user) => user.id !== selectedUser?.id)
+          .map((user) => (
+            <MenuItem key={user.id} value={user.id}>
+              {user.name}
+            </MenuItem>
+          ))}
+      </Select>
+    </FormControl>
+
+    <TextField
+      label="Amount"
+      type="number"
+      fullWidth
+      value={sendAmount}
+      onChange={(e) => setSendAmount(e.target.value)}
+      sx={{ my: 1 }}
+    />
+  </DialogContent>
+  <DialogActions>
+    <Button onClick={() => setSendDialogOpen(false)}>Cancel</Button>
+    <Button variant="contained" onClick={handleSend}>Send</Button>
+  </DialogActions>
+</Dialog>
 
 
 
@@ -575,9 +710,9 @@ const handleConfirmWithdraw = () => {
 
 
         <div className="box box-4">
-          <h3>TRANSACTION HISTORY</h3>
-<TableContainer component={Paper}>
-  <Table sx={{ minWidth: 650 }} aria-label="bank transaction table">
+          <h3 className='transaction-title'>TRANSACTION HISTORY</h3>
+<TableContainer sx={{ height: '80%', border: 2, width: '95%', mx: 'auto' }} component={Paper}>
+<Table  aria-label="bank transaction table" stickyHeader>
     <TableHead>
       <TableRow>
         <TableCell>Type</TableCell>

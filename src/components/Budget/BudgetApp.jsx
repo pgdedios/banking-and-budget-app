@@ -117,7 +117,7 @@ function BudgetApp() {
       </div>
       <div className='budget'>
         <div className='budget-input'>
-          <p>BUDGET INPUT:</p>
+          <p>SET YOUR BUDGET HERE:</p>
           <input 
             type="number" 
             value={inputBudget} 
@@ -127,7 +127,7 @@ function BudgetApp() {
           <button onClick={()=>setInputBudget('')}>❌</button>
         </div>
         <div className='set-budget'>
-          <p>SET BUDGET:</p>
+          <p>BUDGET:</p>
           <h3>₱ {budget}</h3>
         </div>
         <div className='total-expense'>
@@ -135,7 +135,7 @@ function BudgetApp() {
           <h3>₱ {rows.reduce((total, row) => total + row.price, 0)}</h3>
         </div>
         <div className='current-budget'>
-          <p>CURRENT BUDGET:</p>
+          <p>REMAINING BUDGET:</p>
           <div className='budget-value'>
             <span>₱ {budget - totalExpense}</span>
           </div>
@@ -171,7 +171,7 @@ function BudgetApp() {
         </DialogActions>    
       </div>
       <div className='expense-table'>
-        <h2>BUDGET PLAN</h2>
+        <h2>EXPENSES</h2>
           <Box sx={{ height: 400, width: '100%' }}>
           <DataGrid
             rows={rows}

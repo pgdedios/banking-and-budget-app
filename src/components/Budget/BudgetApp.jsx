@@ -5,12 +5,7 @@ import BudgetGraph from '../../parts/budget-graph/BudgetGraph';
 import { useState } from 'react';
 import { DataGrid } from '@mui/x-data-grid';
 import { Button, Stack, TextField, Box } from '@mui/material';
-import EditIcon from '@mui/icons-material/Edit';
 import DeleteIcon from '@mui/icons-material/Delete';
-import Paper from '@mui/material/Paper';
-import usersData from '../../assets/jsons/users.json';
-import AddIcon from '@mui/icons-material/Add';
-import Dialog from '@mui/material/Dialog';
 import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
 
@@ -24,7 +19,8 @@ function BudgetApp() {
   const [rows, setRows] = React.useState([{id: 1, expense: 'Rent', price: 5000}]);
   const [count, setCount] = useState(rows.length);
   const [inputBudget, setInputBudget] = useState("");
-  const [newBudget, setNewBudget] = useState(10000);
+  const [color4, setColor4] = useState('budget-value');
+  const totalExpense = rows.reduce((total, row) => total + row.price, 0);
   
 
   // BUDGET DROPDOWN
@@ -40,6 +36,7 @@ function BudgetApp() {
   //     }
   //   };
   // }
+  // SELECT USER
   const [selectedUserBalance, setSelectedUserBalance] = useState(null);
   
     const handleUserSelected = (user) => {
@@ -47,14 +44,14 @@ function BudgetApp() {
     };
   
   // SET BUDGET
-  // const newBudget = () => {
-  //   if(countBudget < 0) {
-  //     alert("Invalid amount");
-  //   } else {
-  //     let newBudget = 
-  //     setInputBudget(inputBudget);
-  //   }
-  // };
+  const newInputBudget = () => {
+    if(inputBudget < 0) {
+      alert("Invalid amount");
+    } else {
+      setBudget(inputBudget);
+      setInputBudget('');
+    }
+  };
 
   // ADD BUDGET ITEM
   const addExpense = () => {
@@ -70,8 +67,6 @@ function BudgetApp() {
           price: newPrice,
         }
         let newList = [...rows, newExpense];
-        let newBudget = budget - newPrice;
-        setBudget(newBudget);
         setRows(newList);
     }
     setExpense('');
@@ -108,7 +103,6 @@ function BudgetApp() {
       )
     }
   ];
-  console.log(rows);
   
   
   // RETURN
@@ -122,19 +116,33 @@ function BudgetApp() {
         <h2>ACCOUNT DETAILS</h2>
       </div>
       <div className='budget'>
-        <p>SET BUDGET:</p>
-        <input 
-          type="number" 
-          value={inputBudget} 
-          onChange={(e) => setInputBudget(e.target.value)} 
-        />
-        <p>CURRENT BUDGET:</p>
-        <div className='budget-value'>
-          <span>₱ {budget}</span>
+        <div className='budget-input'>
+          <p>BUDGET INPUT:</p>
+          <input 
+            type="number" 
+            value={inputBudget} 
+            onChange={(e) => setInputBudget(e.target.value)} 
+          />
+          <button onClick={newInputBudget}>✓</button>
+          <button onClick={()=>setInputBudget('')}>❌</button>
+        </div>
+        <div className='set-budget'>
+          <p>SET BUDGET:</p>
+          <h3>₱ {budget}</h3>
+        </div>
+        <div className='total-expense'>
+          <p>TOTAL EXPENSE:</p>
+          <h3>₱ {rows.reduce((total, row) => total + row.price, 0)}</h3>
+        </div>
+        <div className='current-budget'>
+          <p>CURRENT BUDGET:</p>
+          <div className='budget-value'>
+            <span>₱ {budget - totalExpense}</span>
+          </div>
         </div>
       </div>
       <div className='add-expense'>
-        <h2>ADD BUDGET ITEM</h2>
+        <h2>ADD EXPENSE</h2>
         <DialogContent>
           <TextField
             autoFocus
@@ -182,8 +190,8 @@ function BudgetApp() {
           </Box>
       </div>
       <div className='graph'>
-        <h2>BUDGET GRAPH</h2>
-        <BudgetGraph rows={rows}/>
+        <h2>EXPENSE GRAPH</h2>
+        <div><BudgetGraph rows={rows}/></div>
       </div>
     </div>
   )

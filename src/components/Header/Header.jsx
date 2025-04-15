@@ -39,7 +39,6 @@ function Header() {
       { showLogout &&
       <div>Log In Page Test Show</div>
       }
-      
     </div>
   )
 }

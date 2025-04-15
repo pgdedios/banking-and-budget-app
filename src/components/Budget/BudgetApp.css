@@ -12,8 +12,6 @@ h2 {
     padding: 0;
 }
 
-
-
 .BudgetApp {
     display: grid;
     grid-template-columns: repeat(24 4vw);
@@ -27,6 +25,7 @@ h2 {
 
 .user-select {
     display: grid;
+    display: none;  /* Hide the select element */
     background-color: #FFFFFF;
     padding: 1rem;
     border-radius: 1rem;
@@ -36,6 +35,7 @@ h2 {
 }
 
 .user-select > select {
+    display: none;  /* Hide the select element */
     border: solid #8C8C8C 1px ;
     border-radius: 1rem;
     text-align: center;
@@ -44,6 +44,7 @@ h2 {
 }
 
 .account-details {
+    display: none;  /* Hide the select element */
     background-color: #FFFFFF;
     padding: 1rem;
     border-radius: 1rem;
@@ -51,10 +52,56 @@ h2 {
 }
 
 .budget {
+    display: grid;
+    gap: 10px;
     background-color: #FFFFFF;
     padding: 1rem;
     border-radius: 1rem;
-    grid-area: 2 / 1 / 5 / 8;
+    grid-area: 1 / 8 / 5 / 16;
+    grid-template-areas: 
+    'input-budget set-budget total-expense'
+    'current-budget current-budget current-budget';
+}
+
+.budget-input {
+    grid-area: input-budget;
+    border: solid #8C8C8C 1px ;
+    border-radius: 1rem;
+    padding: 1rem;
+    align-content: center;
+}
+
+.budget-input > button {
+    border: none;
+    width: 40px;
+    border-radius: 1rem;
+    background-color: #ECF1F4;
+    color: #2C77BE;
+    font-size: 1.05rem;
+    font-weight: bold;
+}
+
+.set-budget {
+    grid-area: set-budget;
+    border: solid #8C8C8C 1px ;
+    border-radius: 1rem;
+    padding: 1rem;
+    align-content: center;
+}
+
+.total-expense {
+    grid-area: total-expense;
+    border: solid #8C8C8C 1px ;
+    border-radius: 1rem;
+    padding: 1rem;
+    align-content: center;
+}
+.current-budget {
+    grid-area: current-budget;
+    border: solid #8C8C8C 1px ;
+    border-radius: 1rem;
+    padding: 1rem;
+    align-content: center;
 }
 
 .budget-value {
@@ -63,25 +110,32 @@ h2 {
     color: #2C77BE;
     margin: 1rem 0;
     padding: 0;
+    
 }
 
 .add-expense {
     background-color: #FFFFFF;
     padding: 1rem;
     border-radius: 1rem;
-    grid-area: 1 / 16 / 5 / 24;
+    grid-area: 1 / 1 / 5 / 8;
 }
 
 .expense-table {
     background-color: #FFFFFF;
     padding: 1rem;
     border-radius: 1rem;
-    grid-area: 5 / 8 / 12 / 24;
+    grid-area: 5 / 1 / 12 / 16;
 }
 
 .graph {
+    display: grid;
+    align-items: center;
     background-color: #FFFFFF;
     padding: 1rem;
     border-radius: 1rem;
-    grid-area: 5 / 1 / 12 / 8;
+    grid-area: 1 / 16 / 12 / 24;
+}
+
+.graph > div {
+    align-self: start;
 }

@@ -8,14 +8,10 @@ const BudgetGraph = ({ rows }) => {
         return <div>No data available</div>;
     } else {
         const TOTAL = rows.map((item) => item.price).reduce((a, b) => a + b, 0);
-        const getArcLabel = (item) => {
-            const percent = item.value / TOTAL;
-            return `${(percent * 100).toFixed(2)}%`;
-        }
         let pieData = rows.map(item => ({
             id: item.id,
             value: item.price,
-            label: item.expense,
+            label: `${item.expense} (${((item.price / TOTAL) * 100).toFixed(2)}%)` ,
         }))
         ;
     return (
@@ -23,36 +19,33 @@ const BudgetGraph = ({ rows }) => {
             series={[
                 {
                 data: pieData, 
-                arcLabel: getArcLabel,
                 },
             ]}
             
+            margin={{ right: 10, left: 10, top: 0, bottom:150 }}
+            width={400}
+            height={600}
             slotProps={{
                 legend: {
-                  direction: 'vertical',
-                  position: { 
-                    vertical: 'bottom',
-                    horizontal: 'middle',
-                  }
-                }
-            }}
+                  direction: 'row',
+                  position: { vertical: 'bottom', horizontal: 'middle' },
+                  padding: 0,
+                  labelStyle:{
+                    fontSize: 16
+                  },
+                  itemMarkWidth: 11,
+                  itemMarkHeight: 10,
+                },
+              }}
             sx={{
                 [`& .${pieArcLabelClasses.root}`]: {
                   fill: 'white',
                   fontSize: 14,
                 },
+                ['.MuiChartsLegend-series']: {
+                    gap: '17px',
+                  }
               }}
-            width={400}
-            height={400}
-            padding={0}
-            margin={{
-                top: 10,
-                right: 10,
-                bottom: 10,
-                left: 10,
-            }}
-            
-          
         />
     );
     }

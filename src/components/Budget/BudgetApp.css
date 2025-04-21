@@ -1,9 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Lexend:wght@100..900&display=swap');
 
-/* 
-font-family: "Inter", sans-serif;
-font-family: "Lexend", sans-serif;
-*/
+
 h2 {
     font-family: "Inter", sans-serif;
     font-size: 1.10rem;;
@@ -78,6 +75,7 @@ h3 {
     width: 150px;
     min-width: 75px;
     margin-top: 15px;
+    text-align: center;
 }
 
 .budget-input > input:focus {
@@ -111,16 +109,7 @@ h3 {
 
 .budget-value {
     font-family: "Inter", sans-serif;
-    font-size: 3rem;;
-    color: #2C77BE;
-    margin: 1rem 0;
-    padding: 0; 
-}
-
-.budget-value1 {
-    font-family: "Inter", sans-serif;
-    font-size: 3rem;;
-    color: #DC3545;
+    font-size: 3rem;
     margin: 1rem 0;
     padding: 0; 
 }
@@ -141,12 +130,11 @@ h3 {
 
 .graph {
     display: grid;
-    align-items: stretch;
     background-color: #FFFFFF;
     padding: 1rem;
-    border-radius: 1rem;
+    border-radius: 1.5rem;
     grid-area: 1 / 16 / 12 / 24;
-    min-width: 320px;
+    width: 440px;
 }
 
 .graph > div {

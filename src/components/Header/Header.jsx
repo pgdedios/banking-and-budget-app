@@ -1,7 +1,7 @@
 import './Header.css'
 import BankApp from '../Bank/BankApp';
 import BudgetApp from '../Budget/BudgetApp';
-import Login from '../LogIn/LogIn'
+import LogIn from '../LogIn/LogIn';
 import { useState } from 'react';
 import logo from '../../assets/images/blue-logo-azure-bank.svg'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
@@ -47,4 +47,4 @@ function Header() {
   )
 }
 
-export default Header;
+export default Header

@@ -3,7 +3,7 @@ import * as React from 'react';
 import BudgetGraph from '../../parts/budget-graph/BudgetGraph';
 import { useState } from 'react';
 import { DataGrid } from '@mui/x-data-grid';
-import { Button, Stack, TextField, Box } from '@mui/material';
+import { Button, TextField, Box } from '@mui/material';
 import DeleteIcon from '@mui/icons-material/Delete';
 import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
@@ -18,13 +18,12 @@ function BudgetApp() {
   const [rows, setRows] = React.useState([{id: 1, expense: 'Rent', price: 5000}]);
   const [count, setCount] = useState(rows.length);
   const [inputBudget, setInputBudget] = useState("");
-  const [color4, setColor4] = useState('budget-value');
   const totalExpense = rows.reduce((total, row) => total + row.price, 0);
   const remainingBudget = budget - totalExpense;
   const budget1 = budget.toLocaleString('en-US', { style: 'currency', currency: 'PHP' });
   const totalExpense1 = totalExpense.toLocaleString('en-US', { style: 'currency', currency: 'PHP' });
   const remainingBudget1 = remainingBudget.toLocaleString('en-US', { style: 'currency', currency: 'PHP' });
-  
+  const numberColor = remainingBudget < 0 ? '#DC3545' : '#2C77BE'
 
   // SET BUDGET
   const newInputBudget = () => {
@@ -122,7 +121,7 @@ function BudgetApp() {
         <div className='current-budget'>
           <p>REMAINING BUDGET:</p>
           <div className='budget-value'>
-            <span>{remainingBudget1}</span>
+            <span style={{ color: numberColor}}>{remainingBudget1}</span>
           </div>
         </div>
       </div>
@@ -149,11 +148,12 @@ function BudgetApp() {
             variant="standard"
             value={price}
             onChange={(e) => setPrice(e.target.value)}
-            sx={{ input: { color: 'red' } }}
           />
         </DialogContent>
         <DialogActions>
-          <Button onClick={addExpense}>Add</Button>
+          <Button onClick={addExpense}
+          >Add
+          </Button>
         </DialogActions>    
       </div>
       <div className='expense-table'>

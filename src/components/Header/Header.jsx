@@ -1,6 +1,7 @@
 import './Header.css'
 import BankApp from '../Bank/BankApp';
 import BudgetApp from '../Budget/BudgetApp';
+import Login from '../LogIn/LogIn'
 import { useState } from 'react';
 import logo from '../../assets/images/blue-logo-azure-bank.svg'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
@@ -37,7 +38,7 @@ function Header() {
         <BudgetApp />
       }
       { showLogout &&
-      <div>Log In Page Test Show</div>
+        <Login />
       }
     </div>
   )

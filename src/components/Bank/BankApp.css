@@ -16,7 +16,7 @@ font-family: "Lexend", sans-serif;
     display: flex;
     justify-content: center;
     align-items: flex-start;
-    height: 100vh;
+    height: calc(100vh - 80px);
 
     /* background-color: black; */
     background-color: #ecf1f4;
@@ -183,6 +183,6 @@ cursor: pointer;
 /* transaction table */
 
 .transaction-title{
-  padding-top: 0.5rem;
-  padding-bottom: 0.5rem;
+  padding-top: 0.2rem;
+  padding-bottom: 0.2rem;
 }

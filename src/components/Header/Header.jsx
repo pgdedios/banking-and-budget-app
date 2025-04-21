@@ -1,7 +1,7 @@
 import './Header.css'
 import BankApp from '../Bank/BankApp';
 import BudgetApp from '../Budget/BudgetApp';
-import LogIn from '../LogIn/LogIn';
+import Login from '../LogIn/LogIn'
 import { useState } from 'react';
 import logo from '../../assets/images/blue-logo-azure-bank.svg'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'

@@ -1,6 +1,5 @@
 import './BudgetApp.css'
 import * as React from 'react';
-import BudgetDropdown from '../../parts/budget-dropdown-table/BudgetDropdownTable';
 import BudgetGraph from '../../parts/budget-graph/BudgetGraph';
 import { useState } from 'react';
 import { DataGrid } from '@mui/x-data-grid';
@@ -21,28 +20,12 @@ function BudgetApp() {
   const [inputBudget, setInputBudget] = useState("");
   const [color4, setColor4] = useState('budget-value');
   const totalExpense = rows.reduce((total, row) => total + row.price, 0);
+  const remainingBudget = budget - totalExpense;
+  const budget1 = budget.toLocaleString('en-US', { style: 'currency', currency: 'PHP' });
+  const totalExpense1 = totalExpense.toLocaleString('en-US', { style: 'currency', currency: 'PHP' });
+  const remainingBudget1 = remainingBudget.toLocaleString('en-US', { style: 'currency', currency: 'PHP' });
   
 
-  // BUDGET DROPDOWN
-  // function BankDropdown({ onUserSelect }) {
-  //   const [selectedUserId, setSelectedUserId] = useState('');
-  
-  //   const handleChange = (event) => {
-  //     const userId = event.target.value;
-  //     setSelectedUserId(userId);
-  //     const selectedUser = rows.find((user) => user.id === userId);
-  //     if (selectedUser && onUserSelect) {
-  //       onUserSelect(selectedUser);
-  //     }
-  //   };
-  // }
-  // SELECT USER
-  const [selectedUserBalance, setSelectedUserBalance] = useState(null);
-  
-    const handleUserSelected = (user) => {
-      setSelectedUserBalance(user ? user.balance : null);
-    };
-  
   // SET BUDGET
   const newInputBudget = () => {
     if(inputBudget < 0) {
@@ -64,7 +47,7 @@ function BudgetApp() {
         let newExpense = {
           id: newCount,
           expense: expense,
-          price: newPrice,
+          price: parseFloat(newPrice),
         }
         let newList = [...rows, newExpense];
         setRows(newList);
@@ -79,17 +62,28 @@ function BudgetApp() {
     setRows(updatedRows);
   };
 
-  // BUDGET PLAN
+  // EXPENSE LIST
   const columns = [
-    { field: 'id', headerName: 'No.', width: 100, hide: true },
-    { field: 'expense', headerName: 'Commodity', width: 250 },
-    { field: 'price', headerName: 'Budget Cost', type: 'number', width: 250},
+    { field: 'id', headerName: 'No.', width: 0, hide: true },
+    { field: 'expense', headerName: 'Commodity', minWidth: 250, align: 'center', headerAlign: 'center', },
+    { 
+      field: 'price', 
+      headerName: 'Budget Cost', 
+      type: 'number', 
+      minWidth: 250,
+      align: 'center',
+      headerAlign: 'center',
+      valueFormatter: (params) => {
+        return params.toLocaleString('en-US', { style: 'currency', currency: 'PHP' });
+    },
+    },
     {
       field: 'actions',
       headerName: 'Actions',
       width: 250,
+      align: 'center',
+      headerAlign: 'center',
       renderCell: (row) => (
-        <Stack direction="row" spacing={1}>
           <Button
             variant="outlined"
             color="error"
@@ -99,7 +93,6 @@ function BudgetApp() {
           >
           Delete
           </Button>
-        </Stack>
       )
     }
   ];
@@ -107,37 +100,29 @@ function BudgetApp() {
   
   // RETURN
   return (
-    <div className='BudgetApp'>
-      <div className='user-select'>
-        <h2>USER SELECT</h2>
-        <BudgetDropdown onUserSelect={handleUserSelected}/>
-      </div>
-      <div className='account-details'>
-        <h2>ACCOUNT DETAILS</h2>
-      </div>
+    <div className='BudgetApp'> 
       <div className='budget'>
         <div className='budget-input'>
-          <p>SET YOUR BUDGET HERE:</p>
+          <p>BUDGET INPUT:</p>
           <input 
             type="number" 
             value={inputBudget} 
             onChange={(e) => setInputBudget(e.target.value)} 
-          />
-          <button onClick={newInputBudget}>✓</button>
-          <button onClick={()=>setInputBudget('')}>❌</button>
+          /><br />
+          <button onClick={newInputBudget}>SET</button>
         </div>
         <div className='set-budget'>
           <p>BUDGET:</p>
-          <h3>₱ {budget}</h3>
+          <h3>{budget1}</h3>
         </div>
         <div className='total-expense'>
           <p>TOTAL EXPENSE:</p>
-          <h3>₱ {rows.reduce((total, row) => total + row.price, 0)}</h3>
+          <h3>{totalExpense1}</h3>
         </div>
         <div className='current-budget'>
           <p>REMAINING BUDGET:</p>
           <div className='budget-value'>
-            <span>₱ {budget - totalExpense}</span>
+            <span>{remainingBudget1}</span>
           </div>
         </div>
       </div>
@@ -164,6 +149,7 @@ function BudgetApp() {
             variant="standard"
             value={price}
             onChange={(e) => setPrice(e.target.value)}
+            sx={{ input: { color: 'red' } }}
           />
         </DialogContent>
         <DialogActions>
@@ -186,6 +172,9 @@ function BudgetApp() {
             }}
             pageSizeOptions={[5]}
             disableRowSelectionOnClick
+            columnVisibilityModel={{
+              id: false,
+            }}
           />
           </Box>
       </div>

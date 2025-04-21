@@ -12,6 +12,13 @@ h2 {
     padding: 0;
 }
 
+h3 {
+    font-family: "Inter", sans-serif;
+    font-size: 1.10rem;
+    font-weight: 400;
+    margin: 25px auto;
+}
+
 .BudgetApp {
     display: grid;
     grid-template-columns: repeat(24 4vw);
@@ -21,34 +28,6 @@ h2 {
     background-color: #ECF1F4;
     padding: 30px;
     font-family: "Inter", sans-serif !important;
-}
-
-.user-select {
-    display: grid;
-    display: none;  /* Hide the select element */
-    background-color: #FFFFFF;
-    padding: 1rem;
-    border-radius: 1rem;
-    grid-area: 1 / 1 / 1 / 8;
-    justify-content: center;
-    align-content: center;
-}
-
-.user-select > select {
-    display: none;  /* Hide the select element */
-    border: solid #8C8C8C 1px ;
-    border-radius: 1rem;
-    text-align: center;
-    font-family: "Inter", sans-serif;
-    font-size: 1rem;
-}
-
-.account-details {
-    display: none;  /* Hide the select element */
-    background-color: #FFFFFF;
-    padding: 1rem;
-    border-radius: 1rem;
-    grid-area: 1 / 8 / 5 / 16;
 }
 
 .budget {
@@ -65,7 +44,7 @@ h2 {
 
 .budget-input {
     grid-area: input-budget;
-    border: solid #8C8C8C 1px ;
+    border: solid #E0E0E0 1px ;
     border-radius: 1rem;
     padding: 1rem;
     align-content: center;
@@ -73,17 +52,43 @@ h2 {
 
 .budget-input > button {
     border: none;
-    width: 40px;
-    border-radius: 1rem;
-    background-color: #ECF1F4;
+    background-color: rgba(255, 255, 255, 0);
     color: #2C77BE;
-    font-size: 1.05rem;
+    font-size: 0.80rem;
+    margin-top: 5px;
+    padding: 10px 15px;
+    border-radius: 3px;
+}
+
+.budget-input > button:hover {
+    background-color: #f6fafd;
+}
+
+.budget-input > p, .set-budget > p, .total-expense > p, .current-budget > p {
     font-weight: bold;
+    font-size: 1.10rem;
+}
+
+.budget-input> input {
+    border: none;
+    border-bottom: solid #E0E0E0 1px ;
+    font-family: "Inter", sans-serif !important;
+    font-size: 1.10rem;
+    font-weight: 400;
+    width: 150px;
+    min-width: 75px;
+    margin-top: 15px;
+}
+
+.budget-input > input:focus {
+    outline: none;
+    border-bottom: solid #2C77BE 1px ;
+    
 }
 
 .set-budget {
     grid-area: set-budget;
-    border: solid #8C8C8C 1px ;
+    border: solid #E0E0E0 1px ;
     border-radius: 1rem;
     padding: 1rem;
     align-content: center;
@@ -91,14 +96,14 @@ h2 {
 
 .total-expense {
     grid-area: total-expense;
-    border: solid #8C8C8C 1px ;
+    border: solid #E0E0E0 1px ;
     border-radius: 1rem;
     padding: 1rem;
     align-content: center;
 }
 .current-budget {
     grid-area: current-budget;
-    border: solid #8C8C8C 1px ;
+    border: solid #E0E0E0 1px ;
     border-radius: 1rem;
     padding: 1rem;
     align-content: center;
@@ -109,8 +114,15 @@ h2 {
     font-size: 3rem;;
     color: #2C77BE;
     margin: 1rem 0;
-    padding: 0;
-    
+    padding: 0; 
+}
+
+.budget-value1 {
+    font-family: "Inter", sans-serif;
+    font-size: 3rem;;
+    color: #DC3545;
+    margin: 1rem 0;
+    padding: 0; 
 }
 
 .add-expense {
@@ -129,11 +141,12 @@ h2 {
 
 .graph {
     display: grid;
-    align-items: center;
+    align-items: stretch;
     background-color: #FFFFFF;
     padding: 1rem;
     border-radius: 1rem;
     grid-area: 1 / 16 / 12 / 24;
+    min-width: 320px;
 }
 
 .graph > div {

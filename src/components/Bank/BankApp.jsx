@@ -49,7 +49,6 @@ import usersData from '../../assets/jsons/users.json';
 
 // IMPORT CSS
 
-
 import "./BankApp.css";
 import '../../parts/bank-user-table/BankUserTable.css';
 

@@ -2,7 +2,7 @@
 
 A comprehensive admin interface featuring a simulated banking system and a budget tracker. **This was our very first React project**, serving as a hands-on learning journey into modern frontend development, component-based architecture, state management, and integrating powerful UI libraries like Material-UI.
 
-🔗 [Try the Live Demo Here!](https://banking-and-budget-app-xi.vercel.app/)
+🔗 [Checkout the Live Demo Here!](https://banking-and-budget-app-xi.vercel.app/)
 
 
 ## ✨ Features

@@ -1,17 +1,30 @@
 import './App.css';
-import BankApp from './components/Bank/BankApp';
-import BudgetApp from './components/Budget/BudgetApp';
 import Header from './components/Header/Header';
 import LogIn from './components/LogIn/LogIn';
+import { useState } from 'react'; 
 
 
 function App() {
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [username, setUsername] = useState('');
+
+  const handleLogin = (user) => {
+    setUsername(user);
+    setIsLoggedIn(true);
+  };
+
+  const handleLogout = () => {
+    setUsername('');
+    setIsLoggedIn(false);
+  };
+  
   return (
     <div className="App">
-      {/* <LogIn /> */}
-      <Header />
-      {/* <BankApp /> */}
-      {/* <BudgetApp /> */}
+      {isLoggedIn ? (
+        <Header onLogout={handleLogout} username={username} />
+      ) : (
+        <LogIn onLogin={handleLogin} />
+      )}
     </div>
   );
 }

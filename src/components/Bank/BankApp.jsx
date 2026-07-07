@@ -325,7 +325,7 @@ function BankApp() {
       <div className="container">
         {/************************* BANK USER TABLE ***************************/}
         <div className="box box-1">
-          <h3 className="user-title">USER</h3>
+          <h3 className="user-title">User</h3>
           <div className="bank-usertable">
             <Paper
               sx={{
@@ -571,7 +571,7 @@ function BankApp() {
         </div>
 
         <div className="box box-4">
-          <h3 className="transaction-title">TRANSACTION HISTORY</h3>
+          <h3 className="transaction-title">Transaction History</h3>
           <TableContainer
             sx={{ height: "80%", border: 2, width: "95%", mx: "auto" }}
             component={Paper}

@@ -1,225 +1,173 @@
 /* import lexend and inter font */
 @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Lexend:wght@100..900&display=swap');
 
-
-/* 
-
-Color Scheme for Azure Bank & Budget app:
-
-#041E4E (dark blue)
-#2C77BE (medium blue)
-#FFFFFF (white)
-#8C8C8C (medium gray)
-#ECF1F4 (blue gray)
-#F2F2F2 (light gray)
-
-
-*/
-
-
-
-
 *{
-    padding: 0;
-    margin: 0;
-    box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
 }
 
 body{
-    height: 100vh;
+  height: 100vh;
+  z-index: 2000;
 }
 
-
 .azure-login-page{
-    /* background-color: #ECF1F4; */
-
-
-/* old gray background */
-/* 
-    background: #C9CCD3;
-    background-image: linear-gradient(-180deg, rgba(255,255,255,0.50) 0%, rgba(0,0,0,0.50) 100%);
-    background-blend-mode: lighten; */
-
-    background-image: linear-gradient(to top, #e6e9f0 0%, #eef1f5 100%);
-
-
-    height: 100vh;
-
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
+  background-image: linear-gradient(to top, #e6e9f0 0%, #eef1f5 100%);
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
 }
 
 .login-logo{
-    height: 2.1rem;
-    margin-bottom: 3rem;
+  height: 2.1rem;
+  margin-bottom: 2rem;
 }
 
-
 .login-container{
-    background-color: white;
-    width: 492px;
-    height: 533px;
-    border-radius: 1rem;
+  background-color: white;
+  width: 492px;
+  min-height: 533px;
+  padding: 2rem;
+  border-radius: 1rem;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;   
+  justify-content: center;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  border: 1px solid #E5E7EB;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
 
-    margin-inline: auto;
-
-    display: flex;
-    flex-direction: column;   
-    justify-content: center;
-
+.login-container:hover {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
 }
 
 .welcome{
-    font-family: 'Inter';
-    font-weight: 800;
-    color: #041E4E;
-    text-align: center;
-    font-size: 1rem;
-    padding-bottom: 0.3125rem;
-
+  font-family: 'Inter';
+  font-weight: 800;
+  color: #041E4E;
+  text-align: center;
+  font-size: 1rem;
+  padding-bottom: 0.3125rem;
 }
-
-
 
 .welcome-p{
-    font-family: 'Lexend';
-    font-weight: 200;
-    color: #8c8c8c;
-    margin-bottom: 3rem;
-    text-align: center;
-    font-size: 0.8125rem;
+  font-family: 'Lexend';
+  font-weight: 200;
+  color: #8c8c8c;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  font-size: 0.8125rem;
 }
 
 
+/* Demo Credentials */
+.demo-credentials-box {
+  background-color: #ECF1F4;
+  border: 1px dashed #2C77BE;
+  border-radius: 8px;
+  padding: 1rem;
+  margin: 0 auto 1.5rem auto;
+  width: 300px;
+  text-align: center;
+}
+
+.demo-title {
+  font-family: 'Inter';
+  font-weight: 700;
+  color: #041E4E;
+  /* Dark blue */
+  font-size: 0.85rem;
+  margin-bottom: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.demo-cred-item {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'Inter';
+  font-size: 0.8rem;
+  color: #041E4E;
+  margin-bottom: 0.3rem;
+}
+
+.demo-label {
+  font-weight: 600;
+}
+
+.demo-value {
+  background-color: #FFFFFF;
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  font-family: monospace;
+  color: #2C77BE;
+  /* Medium blue */
+  font-weight: 700;
+  border: 1px solid #d1d5db;
+  user-select: all;
+}
+
+
+/* Username and Password Input */
 .input-div{
-    display: flex;
-    flex-direction: column;
-    
-    margin-inline: auto;
-    
+  display: flex;
+  flex-direction: column;
+  margin-inline: auto;
 }
-
 
 .username{
-    font-family: 'Inter';
-    font-weight: 700;
-    text-align: left;
-    color: #041E4E;
-    padding-left: 0.6rem;
-    margin-bottom: 0.6rem;
-
-   
-
+  font-family: 'Inter';
+  font-weight: 700;
+  text-align: left;
+  color: #041E4E;
+  padding-left: 0.6rem;
+  margin-bottom: 0.6rem;
 }
-
-
 
 .username-input{
-    width: 300px;
-    height: 40px;
-    border-radius: 10px;
-    padding: 0.6rem;
-    margin-bottom: 0.8rem;
-
-    font-family: "Inter";
-    font-weight: 200;
-
-    border: 2px solid #f2f2f2;
-
-    /* margin-inline: auto; */
+  width: 300px;
+  height: 40px;
+  border-radius: 10px;
+  padding: 0.6rem;
+  margin-bottom: 0.8rem;
+  font-family: "Inter";
+  font-weight: 200;
+  border: 2px solid #f2f2f2;
 }
 
-.rememberme-and-password{
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6.5rem;
-    margin-bottom: 3rem;
-}
-
-
-.rememberme{
-    display: flex;
-    gap: 0.2rem;
-    font-family: 'Inter';
-    font-weight: 400;
-    font-size: 0.7rem;
-    align-items: center;
-    padding-left: 0.8rem;
-    color: #8c8c8c;
+/* Error Message Styles */
+.error-message {
+  color: #d32f2f;
+  font-family: 'Inter';
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-align: center;
+  margin-bottom: 0.8rem;
+  min-height: 1rem;
 }
 
 
-
-
-.password a{
-    font-family: 'Inter';
-    font-weight: 600;
-    font-size: 0.7rem;
- text-decoration: none;
- color: #2C77BE;
-}
-
-
+/* Sign in */
 .sign-in{
-    width: 300px;
-    height: 45px;
-
-    padding: 12px 20px;
-    margin-inline: auto;
-    border-radius: 10px;
-    border: none;
-    background-color: #2C77BE;
-    color: white;
-    font-family: 'Inter';
-    font-weight: 600;
-    margin-bottom: 0.5rem;
+  width: 300px;
+  height: 45px;
+  padding: 12px 20px;
+  margin-inline: auto;
+  border-radius: 10px;
+  border: none;
+  background-color: #2C77BE;
+  color: white;
+  font-family: 'Inter';
+  font-weight: 600;
+  margin-bottom: 0.5rem;
 }
 
 .sign-in:hover{
-    cursor: pointer;
+  cursor: pointer;
 }
-
-
-.contact-us{
-    width: 300px;
-    height: 45px;
-
-    padding: 12px 20px;
-    margin-inline: auto;
-    border-radius: 10px;
-    border: none;
-    background-color: white;
-    color: #041E4E;
-    font-family: 'Inter';
-    font-weight: 600;
-    border: 1px solid #8c8c8c;
-
-    margin-bottom: 0.7rem;
-
-}
-
-.contact-us:hover{
-    cursor: pointer;
-}
-
-
-.no-account{
-font-family: 'Lexend';
-font-weight: 300;
-color: #8c8c8c;
-text-align: center;
-font-size: 0.8rem;
-}
-
-.no-account a{
-    font-family: 'Inter';
-    font-weight: 600;
-    text-decoration: none;
-    color: #2C77BE;
-    
-}
-
-
